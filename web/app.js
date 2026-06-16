@@ -2,7 +2,9 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-let LAST_JOBS = [];
+let ALL_JOBS = [];      // full result of the last search (unfiltered)
+let SHOWN_JOBS = [];    // currently visible after filters (used for export)
+const FILTERS = { worktype: "all", minChance: 0, minSalary: 0 };
 
 const api = {
   async get(p) { const r = await fetch(p); return r.json(); },
@@ -78,16 +80,46 @@ function jobCard(job) {
   </div>`;
 }
 
-function renderJobs(jobs) {
-  LAST_JOBS = jobs;
+// Parse a salary string into an approximate annual number (or null if unknown).
+function parseSalary(s) {
+  if (!s) return null;
+  const hourly = /hr|hour/i.test(s);
+  const nums = (String(s).replace(/,/g, "").match(/\d+(\.\d+)?/g) || []).map(Number);
+  if (!nums.length) return null;
+  let v = nums[0];
+  if (hourly) v *= 2080; // 40 hrs/wk * 52 wks
+  return v;
+}
+
+// Apply the active filters to ALL_JOBS and render the result.
+function applyFilters() {
+  const shown = ALL_JOBS.filter((j) => {
+    if (FILTERS.worktype === "remote" && !j.remote) return false;
+    if (FILTERS.worktype === "onsite" && j.remote) return false;
+    if ((j.interview_chance || 0) < FILTERS.minChance) return false;
+    if (FILTERS.minSalary > 0) {
+      const sal = parseSalary(j.salary);
+      if (sal !== null && sal < FILTERS.minSalary) return false; // keep unknown salaries
+    }
+    return true;
+  });
+  renderCards(shown);
+}
+
+function renderCards(jobs) {
+  SHOWN_JOBS = jobs;
   const wrap = $("#cards");
-  $("#emptyMatches").classList.toggle("hidden", jobs.length > 0);
   wrap.innerHTML = jobs.map(jobCard).join("");
+
+  const noResults = jobs.length === 0;
+  const noSearch = ALL_JOBS.length === 0;
+  $("#emptyMatches").classList.toggle("hidden", !noSearch);
+  $("#noFilterMatch").classList.toggle("hidden", noSearch || !noResults);
 
   const remote = jobs.filter((j) => j.remote).length;
   const chances = jobs.map((j) => j.interview_chance || 0);
   const avg = chances.length ? Math.round(chances.reduce((a, b) => a + b, 0) / chances.length) : 0;
-  $("#stMatches").textContent = jobs.length;
+  $("#stMatches").textContent = `${jobs.length} / ${ALL_JOBS.length}`;
   $("#stRemote").textContent = remote;
   $("#stLocal").textContent = jobs.length - remote;
   $("#stAvg").textContent = avg + "%";
@@ -100,11 +132,14 @@ async function findJobs() {
   $("#findLabel").innerHTML = `<span class="spin"></span> Searching…`;
   try {
     const useLive = $("#liveToggle").checked;
-    const data = await api.post("/api/search", { use_live: useLive });
-    renderJobs(data.jobs || []);
+    const raw = $("#keywords").value.trim();
+    const keywords = raw ? raw.split(",").map((k) => k.trim()).filter(Boolean) : undefined;
+    const data = await api.post("/api/search", { use_live: useLive, keywords });
+    ALL_JOBS = data.jobs || [];
+    applyFilters();
     const m = data.meta || {};
     $("#srcStatus").textContent = "Source: " + ((m.sources_used || []).join(", ") || "—");
-    toast(`Found ${data.jobs.length} matches`);
+    toast(`Found ${ALL_JOBS.length} matches`);
   } catch (e) {
     toast("Search failed: " + e.message);
   } finally {
@@ -115,11 +150,11 @@ async function findJobs() {
 
 // ---------- Export ----------
 function exportCsv() {
-  if (!LAST_JOBS.length) return;
+  if (!SHOWN_JOBS.length) return;
   const cols = ["interview_chance", "title", "company", "location", "remote", "seniority", "salary", "url"];
   const head = ["interview_chance", "position", "company", "location", "remote", "seniority", "salary", "posting_url"];
   const esc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-  const rows = LAST_JOBS.map((j) => cols.map((c) => esc(c === "interview_chance" ? j[c] + "%" : j[c])).join(","));
+  const rows = SHOWN_JOBS.map((j) => cols.map((c) => esc(c === "interview_chance" ? j[c] + "%" : j[c])).join(","));
   const csv = [head.join(","), ...rows].join("\n");
   const blob = new Blob([csv], { type: "text/csv" });
   const a = document.createElement("a");
@@ -160,10 +195,37 @@ function escapeHtml(s) {
 }
 function escapeAttr(s) { return escapeHtml(s).replace(/`/g, "&#96;"); }
 
+// ---------- Filters ----------
+function wireFilters() {
+  $$(".worktype .seg").forEach((b) => b.addEventListener("click", () => {
+    $$(".worktype .seg").forEach((x) => x.classList.toggle("active", x === b));
+    FILTERS.worktype = b.dataset.worktype;
+    applyFilters();
+  }));
+  $("#minChance").addEventListener("input", (e) => {
+    FILTERS.minChance = Number(e.target.value);
+    $("#chanceVal").textContent = FILTERS.minChance + "%";
+    applyFilters();
+  });
+  $("#minSalary").addEventListener("input", (e) => {
+    FILTERS.minSalary = Number(e.target.value) || 0;
+    applyFilters();
+  });
+  $("#keywords").addEventListener("keydown", (e) => { if (e.key === "Enter") findJobs(); });
+  $("#clearFilters").addEventListener("click", () => {
+    FILTERS.worktype = "all"; FILTERS.minChance = 0; FILTERS.minSalary = 0;
+    $$(".worktype .seg").forEach((x) => x.classList.toggle("active", x.dataset.worktype === "all"));
+    $("#minChance").value = 0; $("#chanceVal").textContent = "0%";
+    $("#minSalary").value = "";
+    applyFilters();
+  });
+}
+
 // ---------- init ----------
 $$(".nav-item").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
 $("#findBtn").addEventListener("click", findJobs);
 $("#exportBtn").addEventListener("click", exportCsv);
+wireFilters();
 
 (async function init() {
   const cfg = await api.get("/api/config");

@@ -126,6 +126,30 @@ h1 { margin: 0 0 4px; font-size: 24px; }
 .card-actions .btn { flex: 1; justify-content: center; }
 .applied-badge { font-size: 12px; color: var(--good); font-weight: 700; display: flex; align-items: center; gap: 6px; }
 
+/* Filters */
+.filters {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; margin-bottom: 18px;
+}
+.filter-group.worktype { display: inline-flex; background: var(--bg-2); border: 1px solid var(--line); border-radius: 11px; padding: 4px; gap: 4px; }
+.seg {
+  border: none; background: transparent; color: var(--muted); cursor: pointer;
+  padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; transition: .15s;
+}
+.seg:hover { color: var(--text); }
+.seg.active { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; box-shadow: var(--shadow); }
+.filter-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); }
+.filter-field.grow { flex: 1; min-width: 220px; }
+.filter-field input[type="range"] { accent-color: var(--brand); width: 170px; }
+.filter-field input[type="number"], .filter-field input[type="text"] {
+  background: var(--bg-2); border: 1px solid var(--line); color: var(--text);
+  border-radius: 9px; padding: 9px 11px; font-size: 13px; outline: none;
+}
+.filter-field input:focus { border-color: var(--brand); }
+.filter-field b { color: var(--brand); }
+.filters .btn.small { align-self: flex-end; }
+
 /* Table */
 .table-head { display: flex; align-items: baseline; justify-content: space-between; margin: 8px 0 14px; gap: 12px; flex-wrap: wrap; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }

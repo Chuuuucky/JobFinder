@@ -54,10 +54,36 @@
 
       <!-- Stats -->
       <section class="stats" id="stats">
-        <div class="stat"><div class="stat-num" id="stMatches">0</div><div class="stat-lbl">Matches found</div></div>
+        <div class="stat"><div class="stat-num" id="stMatches">0</div><div class="stat-lbl">Showing / found</div></div>
         <div class="stat"><div class="stat-num" id="stRemote">0</div><div class="stat-lbl">Remote</div></div>
         <div class="stat"><div class="stat-num" id="stLocal">0</div><div class="stat-lbl">Des Moines / Iowa</div></div>
         <div class="stat"><div class="stat-num" id="stAvg">0%</div><div class="stat-lbl">Avg. interview chance</div></div>
+      </section>
+
+      <!-- Filters -->
+      <section class="filters" id="filters">
+        <div class="filter-group worktype" role="group" aria-label="Work type">
+          <button class="seg active" data-worktype="all">All</button>
+          <button class="seg" data-worktype="remote">🌐 Remote only</button>
+          <button class="seg" data-worktype="onsite">🏢 On-site only</button>
+        </div>
+
+        <label class="filter-field">
+          <span>Min. interview chance: <b id="chanceVal">0%</b></span>
+          <input type="range" id="minChance" min="0" max="90" step="5" value="0" />
+        </label>
+
+        <label class="filter-field">
+          <span>Min. salary ($/yr)</span>
+          <input type="number" id="minSalary" min="0" step="5000" placeholder="any" />
+        </label>
+
+        <label class="filter-field grow">
+          <span>Search keywords (comma-separated — applied on next search)</span>
+          <input type="text" id="keywords" placeholder="information security, network engineer, data analyst…" />
+        </label>
+
+        <button class="btn ghost small" id="clearFilters">Clear filters</button>
       </section>
 
       <!-- Matches view -->
@@ -67,6 +93,11 @@
           <div class="empty-emoji">🔎</div>
           <h3>No matches yet</h3>
           <p class="muted">Click <strong>Find 20 best jobs</strong> to pull and rank openings.</p>
+        </div>
+        <div id="noFilterMatch" class="empty hidden">
+          <div class="empty-emoji">🧭</div>
+          <h3>No jobs match your filters</h3>
+          <p class="muted">Loosen the filters (try <strong>All</strong> work type or a lower minimum) or <strong>Clear filters</strong>.</p>
         </div>
       </section>
 
