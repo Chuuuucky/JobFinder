@@ -1,0 +1,147 @@
+{
+  "name": "Christian Alicea",
+  "email": "christian47a@gmail.com",
+  "phone": "(973) 479-0841",
+  "location": "Ames, IA",
+  "links": {
+    "linkedin": "linkedin.com/in/christian-alicea",
+    "github": "",
+    "portfolio": ""
+  },
+  "summary": "Cyber Security Engineering graduate (B.S., Iowa State University, May 2026) with hands-on experience in information security, data pipelines, cloud, and IT operations. Built an end-to-end AWS S3 / Snowflake / Power BI pipeline at Principal Financial Group and an ML pipeline classifying malicious vs. benign TLS traffic (F1 > 0.99). Strong in secure coding, automation, GRC, and cross-team delivery. 1st place national sales engineering award.",
+  "graduation": "2026-05",
+  "seniority": ["intern", "entry-level", "new grad", "junior"],
+  "work_authorization": "Authorized to work in the US",
+  "willing_remote": true,
+  "preferred_locations": [
+    "Des Moines, IA",
+    "West Des Moines, IA",
+    "Ames, IA",
+    "Iowa",
+    "Remote"
+  ],
+  "target_titles": [
+    "information security engineer",
+    "security engineer",
+    "security analyst",
+    "soc analyst",
+    "cybersecurity analyst",
+    "grc analyst",
+    "network engineer",
+    "network analyst",
+    "systems engineer",
+    "cloud engineer",
+    "data analyst",
+    "data engineer",
+    "machine learning engineer",
+    "it support",
+    "devops engineer",
+    "site reliability engineer",
+    "sales engineer"
+  ],
+  "target_domains": [
+    "information security",
+    "cybersecurity",
+    "networking",
+    "data",
+    "machine learning",
+    "cloud",
+    "it support",
+    "data center",
+    "grc",
+    "compliance"
+  ],
+  "skills": [
+    "python", "java", "c", "vhdl", "sql", "mysql", "snowflake", "power bi",
+    "aws", "s3", "ec2", "servicenow", "jamf", "mecm", "active directory",
+    "snipe-it", "wireshark", "digital forensics", "grc", "secure coding",
+    "scripting", "automation", "data pipeline", "etl", "machine learning",
+    "logging", "error handling", "compliance", "ci/cd", "pipelines",
+    "troubleshooting", "networking", "security", "data center", "hardware",
+    "imaging", "cross-functional collaboration", "incident response", "risk",
+    "soc", "5g", "mtls", "encryption"
+  ],
+  "education": [
+    {
+      "school": "Iowa State University, Ames, IA",
+      "degree": "B.S. Cyber Security Engineering",
+      "detail": "Graduated May 2026, GPA 3.46"
+    },
+    {
+      "school": "County College of Morris, Randolph, NJ",
+      "degree": "Certificate in Cyber Security and Information Protection",
+      "detail": "Sept 2020 - June 2022, GPA 3.84"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Principal Financial Group",
+      "title": "Information Security Engineer Intern",
+      "location": "Des Moines, IA",
+      "dates": "06/2025 - 08/2025",
+      "bullets": [
+        "Designed and deployed an end-to-end data pipeline across AWS S3, Snowflake, and Power BI, migrating an existing reporting workflow off legacy SQL infrastructure.",
+        "Diagnosed and resolved timestamp, time-zone, and refresh issues to keep pipeline data accurate and consistent across environments.",
+        "Improved error handling in existing code to classify and log failures more precisely, and reconciled reporting inventories against live systems to catch discrepancies.",
+        "Documented all changes through formal delivery documents and change requests, merging work via peer-reviewed pull requests."
+      ]
+    },
+    {
+      "company": "Iowa State University - Biology IT",
+      "title": "Student System Specialist",
+      "location": "Ames, IA",
+      "dates": "03/2024 - 05/2026",
+      "bullets": [
+        "Resolved hardware and software support requests for faculty and graduate students, troubleshooting failing and outdated systems.",
+        "Administered devices through JAMF, MECM, and Active Directory, managing accounts, deployments, and configurations across the department.",
+        "Imaged and deployed workstations for faculty, graduate students, and staff across Iowa State's Biology departments."
+      ]
+    },
+    {
+      "company": "CoreWeave",
+      "title": "Data Center Technician Intern",
+      "location": "Weehawken, NJ",
+      "dates": "06/2023 - 08/2024",
+      "bullets": [
+        "Maintained data center uptime through hardware installation, troubleshooting, routine maintenance, and system decommissioning.",
+        "Partnered with cross-functional teams to diagnose and resolve hardware issues across server racks.",
+        "Organized the data hall through structured cable management, asset labeling, and inventory tracking in Snipe-IT."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "TLS Fingerprinting for Malicious vs. Benign Traffic",
+      "context": "Machine Learning for Cybersecurity - Iowa State University",
+      "dates": "Spring 2026",
+      "bullets": [
+        "Built an ML pipeline on AWS EC2 to classify network traffic as malicious or benign from TLS ClientHello fingerprints, detecting attackers who mask traffic behind common browser signatures.",
+        "Trained and tuned three models (Decision Tree, One-Class SVM, Histogram-Based Gradient Boosted Decision Tree) on 100K samples from the IoT-23 dataset, reaching an F1 score above 0.99."
+      ]
+    },
+    {
+      "name": "Secure Architecture for In-Coverage UE-to-UE Local Breakout in 5G",
+      "context": "CPRE 5370 - Iowa State University",
+      "dates": "Spring 2026",
+      "bullets": [
+        "Collaborated on a team project proposing a secure 5G local breakout architecture that allows nearby devices to communicate directly, bypassing the core network to reduce latency without sacrificing security.",
+        "Authored the security defense analysis, documenting how mTLS, AES-256-GCM, replay counters, and hash-chained audit logging each address specific attack vectors."
+      ]
+    },
+    {
+      "name": "Microarchitecture Attacks CTF Platform",
+      "context": "Senior Design - Iowa State University",
+      "dates": "Fall 2025 - Spring 2026",
+      "bullets": [
+        "Developed the backend service for a web-based Capture the Flag platform teaching hardware security, contributing as one of six engineers.",
+        "Implemented the API layer connecting the website to a MySQL database, handling user accounts, code submissions, challenge progress, and scoring.",
+        "Authored challenge content and supporting documentation, translating microarchitectural attacks into guided, accessible exercises."
+      ]
+    }
+  ],
+  "accomplishments": [
+    "Sales Engineering Club member",
+    "1st Place Winner of the 2024 National Sales Engineering Conference"
+  ],
+  "resume_file": "Christian_Alicea_Resume.pdf"
+}

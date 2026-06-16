@@ -1,0 +1,16 @@
+{
+  "use_live": true,
+  "top_n": 20,
+  "keywords": [
+    "information security",
+    "security engineer",
+    "soc analyst",
+    "network engineer",
+    "data analyst",
+    "cloud engineer",
+    "it support"
+  ],
+  "_comment_adzuna": "Free keys from https://developer.adzuna.com/ enable Des Moines / local job results. Leave blank to use Remotive (remote) + the bundled sample dataset.",
+  "adzuna_app_id": "",
+  "adzuna_app_key": ""
+}

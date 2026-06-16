@@ -1,0 +1,9 @@
+# Local config may contain API keys
+config.json
+last_search.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

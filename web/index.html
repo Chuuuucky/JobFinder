@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobFinder · Christian Alicea</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">JF</div>
+        <div>
+          <div class="brand-name">JobFinder</div>
+          <div class="brand-sub">Ranked job matches</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="matches">
+          <span class="ic">🎯</span> Matches
+        </button>
+        <button class="nav-item" data-view="profile">
+          <span class="ic">👤</span> Profile
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="src-status" id="srcStatus">Source: —</div>
+        <div class="muted small">Finds &amp; ranks jobs — you apply yourself.</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Job Matches</h1>
+          <p class="muted" id="viewSub">Top roles in Des Moines &amp; remote, ranked by interview chance.</p>
+        </div>
+        <div class="actions">
+          <label class="toggle">
+            <input type="checkbox" id="liveToggle" checked />
+            <span>Live sources</span>
+          </label>
+          <button class="btn ghost" id="exportBtn" disabled>⬇ Export CSV</button>
+          <button class="btn primary" id="findBtn">
+            <span id="findLabel">⚡ Find 20 best jobs</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats" id="stats">
+        <div class="stat"><div class="stat-num" id="stMatches">0</div><div class="stat-lbl">Matches found</div></div>
+        <div class="stat"><div class="stat-num" id="stRemote">0</div><div class="stat-lbl">Remote</div></div>
+        <div class="stat"><div class="stat-num" id="stLocal">0</div><div class="stat-lbl">Des Moines / Iowa</div></div>
+        <div class="stat"><div class="stat-num" id="stAvg">0%</div><div class="stat-lbl">Avg. interview chance</div></div>
+      </section>
+
+      <!-- Matches view -->
+      <section id="view-matches" class="view">
+        <div id="cards" class="cards"></div>
+        <div id="emptyMatches" class="empty">
+          <div class="empty-emoji">🔎</div>
+          <h3>No matches yet</h3>
+          <p class="muted">Click <strong>Find 20 best jobs</strong> to pull and rank openings.</p>
+        </div>
+      </section>
+
+      <!-- Profile view -->
+      <section id="view-profile" class="view hidden">
+        <div id="profileCard" class="profile-card"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
