@@ -35,7 +35,8 @@ python3 run.py --no-browser    # don't auto-open the browser
 |------|--------------|
 | **Sources** (`app/sources.py`) | Pulls live jobs from **Remotive** (remote, no key) and **Adzuna** (Des Moines/local, free key). Falls back to a bundled realistic sample dataset if offline. |
 | **Matcher** (`app/matcher.py`) | Scores each job vs. your resume — title/domain relevance, skill overlap, seniority fit (intern/entry/junior), years required, location, clearance. Produces an interview-chance % + pros/cons. |
-| **Dashboard** (`web/`) | Cards with the interview-chance ring, pros/cons, a link to the posting, and a one-click **Export CSV** of all matches. Plus a Profile view of the resume data used for matching. |
+| **Dashboard** (`web/`) | A dark CRM-style UI: gradient hero stat cards, live **donut & bar charts** (matches by field, remote vs on-site, interview-chance distribution), match cards with the interview-chance ring + pros/cons, and a Profile view. |
+| **Filters** | Work type (**All / Remote only / On-site only**), **location** dropdown (incl. a Des Moines-metro preset, auto-populated from results), **min. interview chance**, **min. salary** (hourly normalized to annual), and clickable **keyword presets**. Filters update the cards, stats, and charts instantly; **Export CSV** exports exactly what's shown. |
 
 The dashboard does **not** store credentials, generate passwords, or submit
 applications. It surfaces the best-fit roles and links you straight to each

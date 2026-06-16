@@ -14,22 +14,33 @@
         <div class="brand-mark">JF</div>
         <div>
           <div class="brand-name">JobFinder</div>
-          <div class="brand-sub">Ranked job matches</div>
+          <div class="brand-sub">Job Match Dashboard</div>
         </div>
       </div>
 
-      <nav class="nav">
-        <button class="nav-item active" data-view="matches">
-          <span class="ic">🎯</span> Matches
-        </button>
-        <button class="nav-item" data-view="profile">
-          <span class="ic">👤</span> Profile
-        </button>
-      </nav>
+      <div class="nav-section">
+        <div class="nav-label">MENU</div>
+        <button class="nav-item active" data-view="matches"><span class="ic">📊</span> Dashboard</button>
+        <button class="nav-item" data-view="profile"><span class="ic">👤</span> Profile</button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label pink">FOCUS AREAS</div>
+        <div class="nav-static"><span class="dot d1"></span> Information Security</div>
+        <div class="nav-static"><span class="dot d2"></span> Networking</div>
+        <div class="nav-static"><span class="dot d3"></span> Data &amp; Cloud</div>
+        <div class="nav-static"><span class="dot d4"></span> IT &amp; Support</div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label teal">LOCATIONS</div>
+        <div class="nav-static"><span class="pill-mini">📍</span> Des Moines metro</div>
+        <div class="nav-static"><span class="pill-mini">🌐</span> Remote (US)</div>
+      </div>
 
       <div class="sidebar-foot">
         <div class="src-status" id="srcStatus">Source: —</div>
-        <div class="muted small">Finds &amp; ranks jobs — you apply yourself.</div>
+        <button class="btn dl" id="exportBtn" disabled>⬇ Export matches CSV</button>
       </div>
     </aside>
 
@@ -37,7 +48,7 @@
     <main class="main">
       <header class="topbar">
         <div>
-          <h1 id="viewTitle">Job Matches</h1>
+          <h1 id="viewTitle">Job Match Dashboard</h1>
           <p class="muted" id="viewSub">Top roles in Des Moines &amp; remote, ranked by interview chance.</p>
         </div>
         <div class="actions">
@@ -45,49 +56,94 @@
             <input type="checkbox" id="liveToggle" checked />
             <span>Live sources</span>
           </label>
-          <button class="btn ghost" id="exportBtn" disabled>⬇ Export CSV</button>
           <button class="btn primary" id="findBtn">
             <span id="findLabel">⚡ Find 20 best jobs</span>
           </button>
         </div>
       </header>
 
-      <!-- Stats -->
-      <section class="stats" id="stats">
-        <div class="stat"><div class="stat-num" id="stMatches">0</div><div class="stat-lbl">Showing / found</div></div>
-        <div class="stat"><div class="stat-num" id="stRemote">0</div><div class="stat-lbl">Remote</div></div>
-        <div class="stat"><div class="stat-num" id="stLocal">0</div><div class="stat-lbl">Des Moines / Iowa</div></div>
-        <div class="stat"><div class="stat-num" id="stAvg">0%</div><div class="stat-lbl">Avg. interview chance</div></div>
-      </section>
-
-      <!-- Filters -->
-      <section class="filters" id="filters">
-        <div class="filter-group worktype" role="group" aria-label="Work type">
-          <button class="seg active" data-worktype="all">All</button>
-          <button class="seg" data-worktype="remote">🌐 Remote only</button>
-          <button class="seg" data-worktype="onsite">🏢 On-site only</button>
-        </div>
-
-        <label class="filter-field">
-          <span>Min. interview chance: <b id="chanceVal">0%</b></span>
-          <input type="range" id="minChance" min="0" max="90" step="5" value="0" />
-        </label>
-
-        <label class="filter-field">
-          <span>Min. salary ($/yr)</span>
-          <input type="number" id="minSalary" min="0" step="5000" placeholder="any" />
-        </label>
-
-        <label class="filter-field grow">
-          <span>Search keywords (comma-separated — applied on next search)</span>
-          <input type="text" id="keywords" placeholder="information security, network engineer, data analyst…" />
-        </label>
-
-        <button class="btn ghost small" id="clearFilters">Clear filters</button>
-      </section>
-
-      <!-- Matches view -->
+      <!-- Dashboard view -->
       <section id="view-matches" class="view">
+
+        <!-- Hero stat cards -->
+        <section class="hero">
+          <div class="hero-card grad-purple">
+            <div class="hero-lbl">Matches Found</div>
+            <div class="hero-num"><span id="stMatches">0</span><small id="stMatchesSub">of 0</small></div>
+            <div class="hero-spark" id="sparkMatches"></div>
+          </div>
+          <div class="hero-card grad-teal">
+            <div class="hero-lbl">Avg Interview Chance</div>
+            <div class="hero-num"><span id="stAvg">0</span><small>%</small></div>
+            <div class="hero-spark" id="sparkAvg"></div>
+          </div>
+          <div class="mini-cards">
+            <div class="mini-card">
+              <div class="mini-ic ic-pink">🌐</div>
+              <div><div class="mini-num" id="stRemote">0</div><div class="mini-lbl">Remote roles</div></div>
+              <span class="badge pink" id="badgeRemote">0%</span>
+            </div>
+            <div class="mini-card">
+              <div class="mini-ic ic-teal">📍</div>
+              <div><div class="mini-num" id="stLocal">0</div><div class="mini-lbl">Des Moines / Iowa</div></div>
+              <span class="badge teal" id="badgeLocal">0%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="panel filters" id="filters">
+          <div class="filter-group worktype" role="group" aria-label="Work type">
+            <button class="seg active" data-worktype="all">All</button>
+            <button class="seg" data-worktype="remote">🌐 Remote only</button>
+            <button class="seg" data-worktype="onsite">🏢 On-site only</button>
+          </div>
+
+          <label class="filter-field">
+            <span>Location</span>
+            <select id="locationSel">
+              <option value="any">Anywhere</option>
+              <option value="__metro">📍 Des Moines metro</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Min. interview chance: <b id="chanceVal">0%</b></span>
+            <input type="range" id="minChance" min="0" max="90" step="5" value="0" />
+          </label>
+
+          <label class="filter-field">
+            <span>Min. salary ($/yr)</span>
+            <input type="number" id="minSalary" min="0" step="5000" placeholder="any" />
+          </label>
+
+          <button class="btn ghost small" id="clearFilters">Clear filters</button>
+
+          <div class="filter-field grow keywords-block">
+            <span>Search keywords (click a preset or type — applied on next search)</span>
+            <div class="kw-presets" id="kwPresets"></div>
+            <input type="text" id="keywords" placeholder="information security, network engineer, data analyst…" />
+          </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts">
+          <div class="panel chart-panel">
+            <div class="panel-head"><h3>Matches by Field</h3></div>
+            <div class="chart-body" id="chartDomain"></div>
+          </div>
+          <div class="panel chart-panel">
+            <div class="panel-head"><h3>Remote vs On-site</h3></div>
+            <div class="chart-body" id="chartRemote"></div>
+          </div>
+          <div class="panel chart-panel wide">
+            <div class="panel-head"><h3>Interview-Chance Distribution</h3></div>
+            <div class="chart-body" id="chartBands"></div>
+          </div>
+        </section>
+
+        <!-- Matches -->
+        <div class="panel-head section-head"><h3>Top Matches</h3><span class="muted small" id="showingNote"></span></div>
         <div id="cards" class="cards"></div>
         <div id="emptyMatches" class="empty">
           <div class="empty-emoji">🔎</div>
@@ -103,13 +159,12 @@
 
       <!-- Profile view -->
       <section id="view-profile" class="view hidden">
-        <div id="profileCard" class="profile-card"></div>
+        <div id="profileCard" class="profile-card panel"></div>
       </section>
     </main>
   </div>
 
   <div id="toast" class="toast hidden"></div>
-
   <script src="app.js"></script>
 </body>
 </html>
